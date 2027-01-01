@@ -1,4 +1,4 @@
-V="1.0.0"
+V="1.1.0"
 def ic(p): return f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'
 I=dict(inv="M3 3v18h18M7 15l4-5 3 3 5-7",ins="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5",loan="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6",mf="M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0",bond="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4",bolt="M13 2L4 14h7l-1 8 9-12h-7z",user="M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-8 14-8 14 0M17 4a3.5 3.5 0 010 7M18 15c3 .5 4 3 4 6",check="M4 4h16v16H4zM8 12l3 3 6-7")
 WA=open("assets/whatsapp.svg").read().replace("<svg ",'<svg class="wa" aria-hidden="true" ')
@@ -28,10 +28,11 @@ def page(f,title,body):
 <a class="float" data-wa="Hello Money Matters, I need help." href="https://wa.me/" aria-label="Chat on WhatsApp">{WA}</a><script src="assets/main.js?v={V}"></script></body></html>''')
 strip='<div class="w"><div class="strip">'+"".join(f'<div>{ic(I[k])}<p><b>{a}</b><span>{b}</span></p></div>' for k,a,b in [("bolt","End-to-End Solutions","Invest, insure, borrow and more"),("user","Expert Guidance","Personalised to your goals"),("ins","Trusted & Transparent","No hidden costs"),("inv","Goal-Based Planning","Short, mid and long-term")])+'</div></div>'
 hero='<section class="hero"><div class="w"><div><p class="eb">Personal finance, simplified</p><h1>Make Smarter<br>Money Decisions<br>for a <em>Better Tomorrow</em></h1><p>Investments, Insurance, Loans, Mutual Funds, Bonds and more — all your financial needs, in one trusted place.</p><div class="row">'+btn("Start Your Financial Plan","contact.html","green")+'<a class="btn line" href="#how">▷ How It Works</a></div></div><ul>'+"".join(f'<li>☑ {x}</li>' for x in ["Buy a Home","Child’s Education","Retire Comfortably","Build Wealth"])+'</ul></div></section>'
+mq='<div class="mq" aria-hidden="true"><div>'+"".join(f'<span>{ic(I[k])}{n}</span>' for _,n,k,_,_ in S)*4+'</div></div>'
 trust=sec('<div class="grid four stats">'+"".join(f'<div><b data-n="{n}">{n}</b><span>{t}</span></div>' for n,t in [("50,000+","Investors*"),("4.8/5","Google Reviews*"),("10+","Years of expertise*"),("25+","Partner institutions*")])+'</div><p class="note">*Sample figures from the design mockup. Replace with verified numbers before launch.</p>')
 why=sec(head("Why us","Advice that starts with your life")+grid([("user","One person to talk to","Ask about loans, cover and investing in one conversation."),("ins","Risks explained first","You see costs and downsides before you commit."),("inv","Reviews as life changes","A new job or child can change the right plan.")]))
 goals=sec(head("Plan by goal","What are you working towards?")+grid([("loan","Buy a home","Save for the down payment and compare home loans."),("user","Child’s education","Build a fund that is ready when fees are due."),("mf","Retire comfortably","Invest steadily for the years after work."),("inv","Build wealth","Put surplus money to work for the long term.")],"four"),"alt")
-page("index","Smarter money decisions",hero+strip+sec(head("Our solutions","A Complete Suite of Financial Solutions")+cards())+CTA+goals+STEPS+CALC("sip")+why+trust+sec(head("Questions","Before you begin")+faq(FAQ),"alt"))
+page("index","Smarter money decisions",hero+strip+mq+sec(head("Our solutions","A Complete Suite of Financial Solutions")+cards())+CTA+goals+STEPS+CALC("sip")+why+trust+sec(head("Questions","Before you begin")+faq(FAQ),"alt"))
 def banner(t,d): return f'<section class="banner"><div class="w"><h1>{t}</h1><p>{d}</p></div></section>'
 for a,n,k,d,items in S:
     extra=CALC("emi") if a=="loans" else CALC("sip") if a in("mutual-funds","investments") else ""
