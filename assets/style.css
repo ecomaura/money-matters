@@ -46,3 +46,14 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 8px 24px #0002}
 .ring{animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #f2c46266)}.go{transition:transform .35s}.card:hover .go{transform:translateX(-4px) rotate(-45deg)}
 .mq{overflow:hidden;padding:18px 0;margin-top:40px;background:var(--d);color:#fff}.mq>div{display:flex;width:max-content;animation:mq 30s linear infinite}.mq span{display:flex;gap:10px;align-items:center;padding:0 28px;white-space:nowrap;font-weight:600}.mq .i{color:var(--au)}
 @keyframes zoom{to{transform:scale(1.1) translate(-10px,-6px)}}@keyframes float{from{transform:translateY(0);opacity:0}25%{opacity:1}to{transform:translateY(-220px);opacity:0}}@keyframes shine{to{background-position:-200% 0}}@keyframes sweep{35%,100%{left:130%}}@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.94)}}@keyframes bob{50%{translate:0 -9px}}@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Service card photography */
+.five .card:nth-child(1) .ph{background-image:url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85")}
+
+.five .card:nth-child(2) .ph{background-image:url("https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1000&q=85")}
+.five .card:nth-child(3) .ph{background-image:url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85")}
+.five .card:nth-child(4) .ph{background-image:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85")}
+.five .card:nth-child(5) .ph{background-image:url("https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=85")}
+.five .ph{background-size:cover;background-position:center;position:relative;isolation:isolate}
+.five .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071c1640,#071c1600 65%)}
+.five .ph .i,.five .ph span{display:none}
